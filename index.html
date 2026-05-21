@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yby Rapé | Tradição & Natureza</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #0f0f0d;
+      color: #f3efe7;
+      overflow-x: hidden;
+    }
+
+    body::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    body::-webkit-scrollbar-thumb {
+      background: #6d5a3c;
+      border-radius: 20px;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.85)),
+        url('https://images.unsplash.com/photo-1473773508845-188df298d2d1?q=80&w=1600&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      z-index: -2;
+      filter: brightness(0.7);
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(140,110,70,0.2), transparent 60%);
+      z-index: -1;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      padding: 20px;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(10px);
+      z-index: 999;
+    }
+
+    nav a {
+      color: #f3efe7;
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #b59661;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 95px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      margin-bottom: 10px;
+      animation: fadeUp 1.5s ease;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      max-width: 700px;
+      line-height: 1.8;
+      color: #d7d1c6;
+      animation: fadeUp 2s ease;
+    }
+
+    .button {
+      margin-top: 40px;
+      padding: 14px 34px;
+      border: 1px solid #b59661;
+      background: transparent;
+      color: #f3efe7;
+      text-decoration: none;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: 0.4s;
+    }
+
+    .button:hover {
+      background: #b59661;
+      color: black;
+      transform: translateY(-3px);
+    }
+
+    section {
+      padding: 110px 10%;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 55px;
+      margin-bottom: 25px;
+      color: #f6e8ca;
+    }
+
+    .text {
+      max-width: 850px;
+      line-height: 2;
+      color: #d9d3ca;
+      font-size: 16px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin-top: 60px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 30px;
+      border-radius: 22px;
+      backdrop-filter: blur(10px);
+      transition: 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom right, rgba(181,150,97,0.15), transparent);
+      opacity: 0;
+      transition: 0.4s;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(181,150,97,0.4);
+    }
+
+    .card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      margin-bottom: 15px;
+      color: #f6e8ca;
+    }
+
+    .card p {
+      color: #ddd5c9;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 60px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 20px;
+      transition: 0.5s;
+      filter: brightness(0.8);
+    }
+
+    .gallery img:hover {
+      transform: scale(1.03);
+      filter: brightness(1);
+    }
+
+    .warning {
+      margin-top: 40px;
+      padding: 25px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      background: rgba(255,255,255,0.03);
+      line-height: 1.9;
+      color: #ccc4b8;
+    }
+
+    footer {
+      padding: 50px 20px;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: #aaa08e;
+      font-size: 14px;
+      background: rgba(0,0,0,0.5);
+    }
+
+    .fade {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 1s;
+    }
+
+    .fade.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media(max-width: 768px) {
+      .logo {
+        font-size: 58px;
+      }
+
+      .section-title {
+        font-size: 42px;
+      }
+
+      nav {
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .subtitle {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg"></div>
+  <div class="overlay"></div>
+
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#colecao">Coleção</a>
+    <a href="#origem">Origem</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <header>
+    <h1 class="logo">YBY RAPÉ</h1>
+
+    <p class="subtitle">
+      Conexão com a natureza, ancestralidade e tradição.
+      Uma experiência inspirada pelos saberes da floresta e pelo respeito às origens.
+    </p>
+
+    <a href="#sobre" class="button">Explorar</a>
+  </header>
+
+  <section id="sobre" class="fade">
+    <h2 class="section-title">Sobre a marca</h2>
+
+    <p class="text">
+      A Yby Rapé nasce da inspiração na natureza, na espiritualidade e nas tradições ancestrais.
+      Nosso objetivo é criar um espaço visual elegante e acolhedor, valorizando a cultura, o respeito
+      às origens e a conexão com o natural.
+      <br><br>
+      Cada detalhe do site foi pensado para transmitir calma, autenticidade e sofisticação artesanal.
+    </p>
+  </section>
+
+  <section id="colecao" class="fade">
+    <h2 class="section-title">Coleção</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Canela</h3>
+        <p>
+          Aroma quente e marcante, inspirado em elementos terrosos e acolhedores.
+          Perfil aromático intenso e sofisticado.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Lavanda</h3>
+        <p>
+          Notas suaves e florais para uma atmosfera mais leve e contemplativa.
+          Visual elegante e delicado.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Jurema</h3>
+        <p>
+          Inspirado na força da floresta e na ancestralidade.
+          Presença intensa e estética natural.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="origem" class="fade">
+    <h2 class="section-title">Natureza & Inspiração</h2>
+
+    <p class="text">
+      A floresta inspira cada elemento visual da Yby.
+      Tons terrosos, texturas orgânicas e uma estética minimalista criam uma experiência imersiva,
+      conectando tradição e modernidade.
+    </p>
+
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=1200&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1200&auto=format&fit=crop">
+    </div>
+
+    <div class="warning">
+      Conteúdo destinado exclusivamente para fins informativos e culturais.
+      Respeite as legislações locais e utilize qualquer produto relacionado com responsabilidade.
+      Não recomendado para menores de 18 anos.
+    </div>
+  </section>
+
+  <section id="contato" class="fade">
+    <h2 class="section-title">Contato</h2>
+
+    <p class="text">
+      Instagram: @ybynature<br>
+      WhatsApp: (11) 99999-9999<br>
+      Email: contato@ybyrape.com
+      <br><br>
+      Horário de atendimento: Segunda à Sexta • 10h às 18h
+    </p>
+  </section>
+
+  <footer>
+    © 2026 Yby Rapé — Todos os direitos reservados.
+  </footer>
+
+  <script>
+    const fades = document.querySelectorAll('.fade');
+
+    function showOnScroll() {
+      fades.forEach(item => {
+        const top = item.getBoundingClientRect().top;
+
+        if(top < window.innerHeight - 100) {
+          item.classList.add('show');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', showOnScroll);
+    showOnScroll();
+  </script>
+
+</body>
+</html>
